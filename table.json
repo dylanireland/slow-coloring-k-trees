@@ -1,0 +1,275 @@
+{
+"about": "All k-trees on n vertices up to isomorphism: their number, the smallest and the largest slow-coloring number, and the values of the star-like and of the path-like k-tree. Computed with search/sl.c and search/grow.c.",
+"rows": [
+{
+"k": 2,
+"n": 5,
+"number": 2,
+"smallest": 9,
+"star_like": 10,
+"path_like": 9,
+"largest": 10
+},
+{
+"k": 2,
+"n": 6,
+"number": 5,
+"smallest": 11,
+"star_like": 11,
+"path_like": 12,
+"largest": 12
+},
+{
+"k": 2,
+"n": 7,
+"number": 12,
+"smallest": 12,
+"star_like": 12,
+"path_like": 13,
+"largest": 13
+},
+{
+"k": 2,
+"n": 8,
+"number": 39,
+"smallest": 14,
+"star_like": 15,
+"path_like": 15,
+"largest": 16
+},
+{
+"k": 2,
+"n": 9,
+"number": 136,
+"smallest": 16,
+"star_like": 16,
+"path_like": 18,
+"largest": 18
+},
+{
+"k": 2,
+"n": 10,
+"number": 529,
+"smallest": 17,
+"star_like": 17,
+"path_like": 19,
+"largest": 20
+},
+{
+"k": 2,
+"n": 11,
+"number": 2171,
+"smallest": 18,
+"star_like": 18,
+"path_like": 21,
+"largest": 22
+},
+{
+"k": 2,
+"n": 12,
+"number": 9368,
+"smallest": 20,
+"star_like": 21,
+"path_like": 24,
+"largest": 24
+},
+{
+"k": 3,
+"n": 6,
+"number": 2,
+"smallest": 13,
+"star_like": 15,
+"path_like": 13,
+"largest": 15
+},
+{
+"k": 3,
+"n": 7,
+"number": 5,
+"smallest": 16,
+"star_like": 16,
+"path_like": 16,
+"largest": 16
+},
+{
+"k": 3,
+"n": 8,
+"number": 15,
+"smallest": 17,
+"star_like": 17,
+"path_like": 20,
+"largest": 20
+},
+{
+"k": 3,
+"n": 9,
+"number": 58,
+"smallest": 19,
+"star_like": 21,
+"path_like": 21,
+"largest": 21
+},
+{
+"k": 3,
+"n": 10,
+"number": 275,
+"smallest": 22,
+"star_like": 22,
+"path_like": 23,
+"largest": 25
+},
+{
+"k": 3,
+"n": 11,
+"number": 1505,
+"smallest": 23,
+"star_like": 23,
+"path_like": 26,
+"largest": 26
+},
+{
+"k": 3,
+"n": 12,
+"number": 9003,
+"smallest": 24,
+"star_like": 24,
+"path_like": 30,
+"largest": 30
+},
+{
+"k": 4,
+"n": 7,
+"number": 2,
+"smallest": 18,
+"star_like": 21,
+"path_like": 18,
+"largest": 21
+},
+{
+"k": 4,
+"n": 8,
+"number": 5,
+"smallest": 21,
+"star_like": 22,
+"path_like": 21,
+"largest": 22
+},
+{
+"k": 4,
+"n": 9,
+"number": 15,
+"smallest": 23,
+"star_like": 23,
+"path_like": 25,
+"largest": 25
+},
+{
+"k": 4,
+"n": 10,
+"number": 64,
+"smallest": 25,
+"star_like": 28,
+"path_like": 30,
+"largest": 30
+},
+{
+"k": 4,
+"n": 11,
+"number": 331,
+"smallest": 28,
+"star_like": 29,
+"path_like": 31,
+"largest": 31
+},
+{
+"k": 4,
+"n": 12,
+"number": 2150,
+"smallest": 30,
+"star_like": 30,
+"path_like": 33,
+"largest": 36
+},
+{
+"k": 5,
+"n": 8,
+"number": 2,
+"smallest": 24,
+"star_like": 28,
+"path_like": 24,
+"largest": 28
+},
+{
+"k": 5,
+"n": 9,
+"number": 5,
+"smallest": 27,
+"star_like": 29,
+"path_like": 27,
+"largest": 29
+},
+{
+"k": 5,
+"n": 10,
+"number": 15,
+"smallest": 30,
+"star_like": 30,
+"path_like": 31,
+"largest": 31
+},
+{
+"k": 5,
+"n": 11,
+"number": 64,
+"smallest": 32,
+"star_like": 36,
+"path_like": 36,
+"largest": 36
+},
+{
+"k": 5,
+"n": 12,
+"number": 342,
+"smallest": 35,
+"star_like": 37,
+"path_like": 42,
+"largest": 42
+},
+{
+"k": 6,
+"n": 9,
+"number": 2,
+"smallest": 31,
+"star_like": 36,
+"path_like": 31,
+"largest": 36
+},
+{
+"k": 6,
+"n": 10,
+"number": 5,
+"smallest": 34,
+"star_like": 37,
+"path_like": 34,
+"largest": 37
+},
+{
+"k": 6,
+"n": 11,
+"number": 15,
+"smallest": 38,
+"star_like": 38,
+"path_like": 38,
+"largest": 39
+},
+{
+"k": 6,
+"n": 12,
+"number": 64,
+"smallest": 40,
+"star_like": 45,
+"path_like": 43,
+"largest": 45
+}
+]
+}

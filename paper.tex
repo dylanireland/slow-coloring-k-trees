@@ -1,0 +1,579 @@
+% Slow coloring of k-trees and of claw-free graphs. Dylan Ireland, December 2026.
+% One file: the figure is TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Kbar}{\overline{K}}
+\newcommand{\cart}{\mathbin{\square}}
+\newcommand{\Zajac}{Zaj{\fontencoding{T1}\selectfont\k{a}}c}
+
+\title{Slow coloring of $k$-trees and of claw-free graphs}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C57, 05C15, 91A43, 91A46}
+\keywords{slow-coloring game, sum-color cost, k-tree, claw-free graph, chromatic sum}
+
+\emergencystretch=3em
+\begin{document}
+
+\begin{abstract}
+In every round of the slow-coloring game on a graph $G$, Lister marks some uncolored vertices and scores one point
+for each of them, and Painter colors an independent set of marked vertices. The game ends when all vertices are colored,
+and $s(G)$ is the score under optimal play. Mahoney, Puleo and West proved that among the trees with $n$ vertices the star
+has the smallest value and the path the largest. They conjectured that among the $k$-trees with $n$ vertices the join of $K_k$ and
+$n-k$ isolated vertices has the smallest value and the $k$-th power of the path the largest. We show that both bounds are
+false for every $k\ge2$. For $n=k+3$ these two graphs are the only $k$-trees, and their values are in the wrong order. This
+already follows from theorems in the same paper. The upper bound also fails for every $n\ge k(k+2)$ that is not a multiple
+of $k+1$, except possibly when $k$ is odd and $n\equiv\pm1$ modulo $k+1$. The lower bound also fails whenever $n-k\ge3$ is a
+triangular number: some $k$-tree then has a value that is smaller by $k-1$. What is left of the upper bound is the question
+whether $s(T)\le(k+2)n/2$ for every $k$-tree $T$ with $n$ vertices. We also show that $s(G)$ is the chromatic sum of $G$ for
+every claw-free graph $G$, with a variant of the argument of Graves for powers of paths. This proves three conjectures of Mahoney
+and Rose on rook graphs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The \emph{slow-coloring game} is played by Lister and Painter on a finite graph $G$. In every round Lister marks a nonempty
+set $M$ of uncolored vertices and scores $|M|$ points. Painter then colors a subset of $M$ that is independent in $G$. The
+game ends when all vertices are colored. Lister wants a high score and Painter a low one, and $s(G)$ is the score when both
+play optimally. The game was introduced by Mahoney, Puleo and West \cite{MPW}, who call $s(G)$ the \emph{sum-color cost} of
+$G$. Colored vertices play no further role, and coloring nothing does not help Painter. So
+\begin{equation}\label{eq:rec}
+s(G)=\max_{\emptyset\ne M\subseteq V(G)}\Bigl(|M|+\min_{I}s(G-I)\Bigr),
+\end{equation}
+where $I$ runs through the nonempty independent subsets of $M$ \cite[Proposition 1.1]{MPW}.
+
+We write $t_m=m(m+1)/2$ for the triangular numbers and $\tau(x)$ for the largest integer $m\ge0$ with $t_m\le x$ (in \cite{MPW} this is $u_x$). On the
+complete graph $K_m$ Painter colors one vertex in each round, so $s(K_m)=t_m$. The graph with $r$ vertices and no edges is
+$\Kbar_r$, and the \emph{join} $G\vee H$ arises from disjoint copies of $G$ and $H$ by adding all edges between them.
+
+A \emph{$k$-tree} is a graph that arises from $K_k$ by adding vertices one at a time, where the neighbors of a new vertex
+are $k$ vertices that form a clique in the graph so far. The $1$-trees are the trees. Two $k$-trees with $n$ vertices take the
+place of the star and of the path: the \emph{star-like} one is $K_k\vee\Kbar_{n-k}$, and the \emph{path-like} one is the
+power $P_n^k$ of the path, with vertices $1,\dots,n$, where $i$ and $j$ are adjacent when $1\le|i-j|\le k$.
+
+Among the trees with $n$ vertices the star has the smallest value and the path the largest \cite[Theorem 1.9]{MPW}. The
+authors conjectured that this generalizes.
+
+\begin{conjecture}[Mahoney, Puleo and West {\cite[Conjecture 1.11]{MPW}}]\label{conj:mpw}
+For every $k\ge1$ and every $k$-tree $T$ with $n$ vertices
+\[
+s(K_k\vee\Kbar_{n-k})\le s(T)\le s(P_n^k).
+\]
+\end{conjecture}
+
+The same paper has a formula for each side. The first is a theorem \cite[Theorem 1.10]{MPW}, and the second is conjectured
+right after Conjecture~\ref{conj:mpw} and was proved by Graves \cite[Theorems 2.8 and 3.14]{Graves}:
+\begin{align}
+s(K_k\vee\Kbar_r)&=r+t_k+k\,\tau(r),\label{eq:star}\\
+s(P_n^k)&=q\,t_{k+1}+t_r,\qquad\text{where } n=q(k+1)+r \text{ and } 0\le r\le k.\label{eq:path}
+\end{align}
+Graves adds that the entire conjecture remains unproven. For $n=k+3$ and $k\ge2$, \eqref{eq:star} gives $(k+2)(k+3)/2$ for the
+left side of Conjecture~\ref{conj:mpw}, and \eqref{eq:path} gives $(k+1)(k+2)/2+3$ for the right side. The left side is larger
+by $k-1$. So the conjecture contradicts the authors' own formulas, and it is false for every $k\ge2$. The conjectured formula \eqref{eq:path} is not even needed for this: $P_{k+3}^k$ has no
+three pairwise nonadjacent vertices, and \cite[Theorem 1.6]{MPW} gives the same value for it. We have not found this remark in the literature.
+
+\begin{theorem}\label{thm:small}
+Let $k\ge2$. Up to isomorphism there are exactly two $k$-trees with $k+3$ vertices, the star-like and the path-like one, and
+\[
+s(K_k\vee\Kbar_3)=\frac{(k+2)(k+3)}2,\qquad s(P_{k+3}^k)=\frac{(k+1)(k+2)}2+3.
+\]
+The first number is larger by $k-1$, so for $n=k+3$ both bounds in Conjecture~\ref{conj:mpw} are false.
+\end{theorem}
+
+For $n\le k+2$ there is only one $k$-tree with $n$ vertices, so these are the smallest counterexamples. For $k=2$ the two graphs
+have five vertices and the values $10$ and $9$ (Figure~\ref{fig:small}). Neither bound can be saved by leaving out small $n$.
+
+\begin{theorem}\label{thm:upper}
+Let $k\ge2$.
+\begin{enumerate}
+\item[\textup{(a)}] If $n=a(k+1)+b(k+3)$ with integers $a,b\ge0$ that are not both $0$, then some $k$-tree $T$ with $n$ vertices has
+$s(T)\ge(k+2)n/2$. If $n$ is not a multiple of $k+1$, this is larger than $s(P_n^k)$.
+\item[\textup{(b)}] The upper bound in Conjecture~\ref{conj:mpw} is false for every $n\ge k(k+2)$ that is not a multiple of $k+1$,
+except possibly when $k$ is odd and $n\equiv\pm1$ modulo $k+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+Let $k\ge2$, $u\ge2$ and $n=k+t_u$. Let $L_{k,u}$ be the $k$-tree that arises from $K_k\vee\Kbar_{t_u-1}$ by adding one vertex and
+joining it to $k-1$ vertices of $K_k$ and to one vertex of $\Kbar_{t_u-1}$. Then
+\[
+s(L_{k,u})=t_{k+u}-(k-1)\qquad\text{and}\qquad s(K_k\vee\Kbar_{n-k})=t_{k+u}.
+\]
+So the lower bound in Conjecture~\ref{conj:mpw} is false for every $n$ for which $n-k\ge3$ is a triangular number.
+\end{theorem}
+
+For $u=2$ this is Theorem~\ref{thm:small} again, because $L_{k,2}$ is $P_{k+3}^k$. For $k=2$ the first values of $n$ are $5$, $8$, $12$, $17$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85, every node/.style={circle, draw, fill=black!20, inner sep=0pt, minimum size=2.2mm}]
+  \begin{scope}
+    \node (a) at (0,0.9) {};
+    \node (b) at (0,-0.9) {};
+    \node (x) at (-0.9,0) {};
+    \node (y) at (0.8,0) {};
+    \node (z) at (1.6,0) {};
+    \draw (a)--(b) (a)--(x)--(b) (a)--(y)--(b) (a)--(z)--(b);
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \node (p1) at (0,-0.9) {};
+    \node (p2) at (0.8,0.9) {};
+    \node (p3) at (1.6,-0.9) {};
+    \node (p4) at (2.4,0.9) {};
+    \node (p5) at (3.2,-0.9) {};
+    \draw (p1)--(p2)--(p3)--(p4)--(p5) (p1)--(p3)--(p5) (p2)--(p4);
+  \end{scope}
+  \begin{scope}[xshift=8.9cm]
+    \node (a) at (0,0.9) {};
+    \node (b) at (0,-0.9) {};
+    \node (x) at (-0.9,0) {};
+    \node (w) at (-1.4,0.9) {};
+    \node (y1) at (0.8,0) {};
+    \node (y2) at (1.6,0) {};
+    \node (y3) at (2.4,0) {};
+    \node (y4) at (3.2,0) {};
+    \draw (a)--(b) (a)--(x)--(b) (a)--(y1)--(b) (a)--(y2)--(b) (a)--(y3)--(b) (a)--(y4)--(b) (x)--(w)--(a);
+  \end{scope}
+\end{tikzpicture}
+\caption{The two $2$-trees with five vertices. The star-like one (left) has value $10$, the path-like one (middle) has value $9$.
+The $2$-tree $L_{2,3}$ (right) has eight vertices and value $14$. The star-like $2$-tree with eight vertices has value $15$.}
+\label{fig:small}
+\end{figure}
+
+The proof of Theorem~\ref{thm:upper} needs only that the left side of \eqref{eq:star} is at least the right side, and that the left side of \eqref{eq:path} is at most the right side. The
+latter is the harder part of the theorem of Graves. The argument gives more, and we include it in this form. A graph is \emph{claw-free} if no vertex
+has three pairwise nonadjacent neighbors; line graphs are an example. The \emph{chromatic sum} $\Sigma(G)$, which \cite{MPW} credits to Kubicka \cite{Kubicka}, is the smallest value of $\sum_{v}c(v)$ over all proper
+colorings $c$ of $G$ with positive integers.
+
+\begin{theorem}\label{thm:claw}
+If $G$ is claw-free, then $s(G)=\Sigma(G)$.
+\end{theorem}
+
+For every graph $s(G)\ge\Sigma(G)$, because Lister can mark all uncolored vertices in every round \cite[Theorem 2.2]{MPW}. So the theorem says that on a claw-free graph Lister has
+no better strategy than this one. For graphs without three pairwise nonadjacent vertices this is \cite[Theorem 2.7]{MPW}. On other graphs there can be a better strategy, for instance on the claw itself, the star
+with three leaves, where $s=6$ and the chromatic sum is $5$. So a graph $G$ is claw-free if and only if $s(H)=\Sigma(H)$ for every induced subgraph $H$ of $G$.
+
+Mahoney and Rose \cite{MR} recently proved $s(G)=\Sigma(G)$ for Ferrers rook graphs with at most three rows and conjectured it for all of them. These graphs are defined in Section~\ref{sec:claw}. They are claw-free, so Theorem~\ref{thm:claw} proves
+Conjectures 3.10, 3.11 and 3.12 of \cite{MR} (Corollary~\ref{cor:rook}).
+
+Sections~\ref{sec:lemmas} to~\ref{sec:lower} contain the proofs. Section~\ref{sec:questions} has a table of small cases and says what is left of the conjecture.
+
+\section{Two lemmas}\label{sec:lemmas}
+
+We use three simple facts without further mention; for the first two see \cite[Observations 1.4 and 1.3]{MPW}. If $H$ is a subgraph of $G$, then $s(H)\le s(G)$. If
+$G_1$ and $G_2$ are disjoint subgraphs of $G$, then $s(G)\ge s(G_1)+s(G_2)$, because Lister can play on one after the other. If $G$ is
+the disjoint union of $G_1$ and $G_2$, then equality holds, because Painter can answer on both separately. In particular
+$s(\Kbar_r)=r$.
+
+By \emph{total} we mean the points that Lister gets in the current round and in the rest of the game.
+
+\begin{lemma}\label{lem:join}
+For every graph $H$ and every $j\ge0$ we have $s(K_j\vee H)\le s(H)+t_j+j\,\tau(s(H))$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi(x)=x+1+\tau(x)$. This function is increasing. We first show $s(K_1\vee H)\le\varphi(s(H))$ by induction on the number of
+vertices of $H$. If $H$ has no vertices, both sides are $1$. Let $z$ be the vertex of $K_1$, let $S=s(H)$ and $v=\tau(S)$, so
+$t_v\le S<t_{v+1}$. Lister marks $M$. Let $m$ be the number of marked vertices of $H$.
+
+If $z\in M$ and $m\le v$, Painter colors $z$, and the total is at most $m+1+S\le\varphi(S)$.
+
+Otherwise $m\ge1$. By \eqref{eq:rec}, applied to $H$, there is a nonempty independent set $I$ of marked vertices of $H$ with
+$m+s(H-I)\le S$. Painter colors it. Let $S'=s(H-I)$. By induction the rest of the game is worth at most $\varphi(S')$. If $z\notin M$, the
+total is at most $m+S'+1+\tau(S')\le S+1+v=\varphi(S)$. If $z\in M$, then $m\ge v+1$, so
+$S'\le S-v-1<t_{v+1}-(v+1)=t_v$ and $\tau(S')\le v-1$. The total is at most $m+1+S'+1+(v-1)\le S+1+v=\varphi(S)$.
+
+For $t_v\le x<t_{v+1}$ we have $t_{v+1}\le\varphi(x)<t_{v+1}+v+1<t_{v+2}$, so $\tau(\varphi(x))=\tau(x)+1$. If we apply the case $j=1$ now $j$ times, we get
+the bound $S+\sum_{i=0}^{j-1}(1+v+i)=S+t_j+jv$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 1.10]{MPW}}]\label{lem:star}
+$s(K_k\vee\Kbar_r)=r+t_k+k\,\tau(r)$ for all $k,r\ge0$. In particular $s(K_k\vee\Kbar_{t_u})=t_{k+u}$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:join} with $H=\Kbar_r$ shows that the value is not larger. For the other direction let $u=\tau(r)$. Since $r-t_u$ of the vertices of $\Kbar_r$ can be split off
+and are worth one point each, it is enough to show $s(K_k\vee\Kbar_{t_u})\ge t_u+t_k+ku=t_{k+u}$. We use induction on $k+u$. For $k=0$ or $u=0$ the graph is
+$\Kbar_{t_u}$ or $K_k$. Let $k,u\ge1$. Lister marks all vertices of $K_k$ and $u$ others. If Painter colors a vertex of $K_k$, then
+$K_{k-1}\vee\Kbar_{t_u}$ remains. If not, at least $t_u-u=t_{u-1}$ vertices of $\Kbar_{t_u}$ remain, together with $K_k$. In both cases
+the rest is worth at least $t_{k+u-1}$, and the total is at least $k+u+t_{k+u-1}=t_{k+u}$.
+\end{proof}
+
+\section{The smallest case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+The only $k$-tree with $k+1$ vertices is $K_{k+1}$, and the only one with $k+2$ vertices is $K_{k+2}$ minus an edge $xy$. Let $C$ be the set
+of the other $k$ vertices. A clique with $k$ vertices in this graph is either $C$, or it consists of $x$ or $y$ and of $k-1$ vertices of $C$. If a new vertex
+$z$ is joined to $C$, we get $K_k\vee\Kbar_3$. Otherwise we may assume that $z$ is joined to $x$ and to all vertices of $C$ except $c$. Then
+$xy$, $yz$ and $zc$ are the only pairs of nonadjacent vertices. In $P_{k+3}^k$ these pairs are $\{2,k+3\}$, $\{k+3,1\}$ and $\{1,k+2\}$, so
+the graph is $P_{k+3}^k$. It does not have three pairwise nonadjacent vertices, so it is not isomorphic to $K_k\vee\Kbar_3$.
+
+By Lemma~\ref{lem:star} with $u=2$ we have $s(K_k\vee\Kbar_3)=t_{k+2}$.
+
+In $P_{k+3}^k$ the vertices $1,\dots,k+1$ form a clique, and so do $k+2$ and $k+3$. Hence $s(P_{k+3}^k)\ge t_{k+1}+t_2=t_{k+1}+3$. For the other
+direction we join the vertices $1$ and $k+3$ as well. Now $\{1,k+2\}$ and $\{2,k+3\}$ are the only pairs of nonadjacent vertices. Let
+$H_{p,q}$ be the complete graph with $2p+q$ vertices minus $p$ disjoint edges, so its vertices form $p$ pairs of nonadjacent vertices and there
+are $q$ single vertices. We have to show $s(H_{2,k-1})\le t_{k+1}+t_2$. In general
+\[
+s(H_{p,q})\le t_{p+q}+t_p .
+\]
+This is \cite[Lemma 2.6]{MPW}. The proof is by induction on the number of vertices. Lister marks $M$.
+
+If both vertices of some pair are marked, Painter colors them. Then $|M|\le 2p+q$, and $H_{p-1,q}$ remains. The total is at most
+$(p+q)+p+t_{p+q-1}+t_{p-1}=t_{p+q}+t_p$.
+
+Otherwise, if a single vertex is marked, Painter colors it. Then $|M|\le p+q$, and $H_{p,q-1}$ remains. The total is at most
+$p+q+t_{p+q-1}+t_p=t_{p+q}+t_p$.
+
+Otherwise $M$ consists of one vertex from each of at most $p$ pairs. Painter colors one of them, and its partner becomes a single vertex. So $|M|\le p$, and
+$H_{p-1,q+1}$ remains. The total is at most $p+t_{p+q}+t_{p-1}=t_{p+q}+t_p$.
+
+The difference of the two values is $t_{k+2}-t_{k+1}-3=k-1$.
+\end{proof}
+
+\section{Claw-free graphs}\label{sec:claw}
+
+\begin{proof}[Proof of Theorem~\ref{thm:claw}]
+We have to show $s(G)\le\Sigma(G)$. Let $c$ be a proper coloring of $G$ with positive integers. We show $s(G)\le\sum_vc(v)$ by induction on the number of
+vertices. Let Lister mark $M$. It is enough to find a nonempty independent set $I\subseteq M$ and a proper coloring $c'$ of $G-I$ with positive
+integers such that
+\begin{equation}\label{eq:pay}
+|M|+\sum_{v\notin I}c'(v)\le\sum_{v}c(v).
+\end{equation}
+Then Painter colors $I$, and since $G-I$ is claw-free as well, the total is at most $\sum_vc(v)$.
+
+\emph{Level} $d$ is the set of all vertices $v$ with $c(v)=d$. Painter goes through the levels from the highest one down to level~$1$. On the way some
+marked vertices begin to \emph{move} down. Each of them either stops on a lower level or moves until the end. At the beginning no vertex is moving. When
+Painter comes to level $d$, let $A$ be the set of the vertices that are moving, and let $B$ be level $d$. We will see that $A$ is
+independent. So is $B$. Since $G$ is claw-free, every vertex has at most two neighbors in $A$ and at most two in $B$. So in the
+bipartite graph formed by the edges between $A$ and $B$ every component is a path or a cycle whose vertices
+alternate between $A$ and $B$. Painter does the following with each component $D$.
+\begin{enumerate}
+\item[\textup{(a)}] If $D\cap B$ is not empty and all its vertices are marked, the vertices of $D\cap A$ stop on level~$d$.
+\item[\textup{(b)}] Otherwise the vertices of $D\cap A$ pass level $d$ and move on, and the marked vertices of $D\cap B$ are \emph{skipped}.
+\end{enumerate}
+After that, all marked vertices of level $d$ that were not skipped begin to move.
+
+\emph{The moving vertices are always independent.} Suppose that this is true for $A$ when Painter comes to level $d$. Afterwards the moving
+vertices are those that passed level $d$, which are in $A$, and some of $B$. If $v\in A$ passed level $d$ and $x\in B$ is a marked neighbor
+of $v$, then both are in the same component, (b) was applied to it, and $x$ was skipped.
+
+Let $I$ be the set of the vertices that are moving at the end. It is an independent subset of $M$. For a vertex $v$ that stopped, let $c'(v)$ be
+the level on which it stopped. For a vertex $v$ that never moved, let $c'(v)=c(v)$.
+
+\emph{$I$ is not empty.} When Painter comes to the highest level that contains marked vertices, no vertex is moving. So these marked vertices are not skipped, and
+they begin to move. Among all vertices that ever move let $v$ be one with the smallest $c(v)$. If $v$ stopped on a level $d<c(v)$, then by
+(a) some vertices of level $d$ would begin to move. So $v\in I$.
+
+\emph{$c'$ is a proper coloring of $G-I$.} Let $x$ and $y$ be adjacent vertices outside $I$ with $c'(x)=c'(y)=d$. They did not both stop on level
+$d$, because the moving vertices are independent. Since $c$ is proper, one of them, say $x$, stopped on level $d$, and $y$ is a vertex of level $d$ that never
+moved. Then $x$ and $y$ were in the same component when Painter came to level $d$, and (a) was applied to it. So $y$ was marked and
+not skipped, and it began to move, a contradiction.
+
+\emph{Proof of \eqref{eq:pay}.} Put $c'(v)=0$ for $v\in I$. A vertex $v$ that moved passed exactly $c(v)-c'(v)-1$ levels. Consider a component $D$ in case (b) on level $d$. If
+$D\cap B$ is not empty, at least one of its vertices is not marked, and $|D\cap B|\le|D\cap A|+1$. So at most $|D\cap A|$
+vertices of $D$ are skipped, and all vertices of $D\cap A$ pass level $d$. Hence on each level the number of skipped vertices is at most
+the number of vertices that pass it. Summed over all levels, the number of skipped vertices is at most the sum of $c(v)-c'(v)-1$ over all vertices $v$ that moved. Every marked
+vertex was skipped or moved, so $|M|$ is at most the sum of $c(v)-c'(v)$ over the same vertices, and this is \eqref{eq:pay}.
+\end{proof}
+
+This is a variant of Graves's proof of \eqref{eq:path}. Graves puts $c(v)$ tokens on each vertex $v$ of $P_n^k$, and Painter pays Lister
+with them \cite[Chapter 3]{Graves}. The only property of the graph that is needed is that a vertex has at most two neighbors in an independent set.
+
+\begin{corollary}[Graves {\cite[Theorems 2.8 and 3.14]{Graves}}]\label{cor:path}
+Equation \eqref{eq:path} holds for all $k,n\ge1$.
+\end{corollary}
+
+\begin{proof}
+Of three neighbors of a vertex $i$ of $P_n^k$ two are on the same side of $i$. They differ by less than $k$, so they are adjacent. Hence $P_n^k$ is
+claw-free. If we color the vertices $1,2,3,\dots$ with $1,\dots,k+1,1,\dots,k+1$ and so on, we get a proper coloring with sum $q\,t_{k+1}+t_r$. On the other
+hand, $P_n^k$ contains $q$ copies of $K_{k+1}$ and one of $K_r$ that are pairwise disjoint.
+\end{proof}
+
+The vertices of the \emph{rook graph} $K_m\cart K_n$ are the squares of a board with $m$ rows and $n$ columns. Two squares are adjacent if they are in
+the same row or in the same column. A \emph{Ferrers rook graph} is the subgraph induced by the squares of a Ferrers diagram. We write $H\cart K_n$ for the
+Cartesian product.
+
+\begin{corollary}\label{cor:rook} The following statements, which Mahoney and Rose stated as Conjectures 3.10, 3.11 and 3.12 in \cite{MR}, are true.
+\begin{enumerate}
+\item[\textup{(a)}] (Conjecture 3.12) $s(G)=\Sigma(G)$ for every Ferrers rook graph $G$.
+\item[\textup{(b)}] (Conjecture 3.11) If $H$ is a graph with $m$ vertices and $n\ge m$, then $s(H\cart K_n)=\Sigma(H\cart K_n)=m\,t_n$. In particular this holds
+for $K_m\cart K_n$ (Conjecture 3.10).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+All neighbors of a square are in its row or in its column. So of three neighbors two are adjacent, and rook graphs and their induced subgraphs are claw-free.
+This gives (a). For (b), color the square in row $i$ and column $j$ of $K_m\cart K_n$ with the number in $\{1,\dots,n\}$ that is congruent to $i+j$ modulo $n$. As $m\le n$, this
+is a proper coloring, and every color is used $m$ times. So $s(K_m\cart K_n)=\Sigma(K_m\cart K_n)\le m\,t_n$. The graph $H\cart K_n$ is a subgraph of $K_m\cart K_n$ and contains
+$m$ disjoint copies of $K_n$. So $m\,t_n\le\Sigma(H\cart K_n)\le s(H\cart K_n)\le m\,t_n$.
+\end{proof}
+
+Only the statements about $s$ are new here. Mahoney and Rose note the value $m\,t_n$ of $\Sigma(K_m\cart K_n)$ after their Conjecture 3.10, and the project AFTD has published a formal
+proof of $\Sigma(H\cart K_n)=m\,t_n$ in Lean \cite{AFTD}. For $m\le3$ and $n\ge3$ part (b) is a result of Mahoney and Rose \cite{MR}.
+
+\section{The upper bound}
+
+\begin{lemma}\label{lem:glue}
+If $T_1,\dots,T_m$ are $k$-trees, then some $k$-tree with $|V(T_1)|+\dots+|V(T_m)|$ vertices contains disjoint copies of $T_1,\dots,T_m$.
+\end{lemma}
+
+\begin{proof}
+It is enough to do this for two $k$-trees. Let $x_1,\dots,x_k$ be a clique in $T_1$, and let $y_1,\dots,y_k$ be the clique from which $T_2$ is built. We
+begin with $T_1$ and add $y_1,\dots,y_k$ in this order. We join $y_i$ to $x_i,\dots,x_k$ and to $y_1,\dots,y_{i-1}$. These are $k$ vertices, and they form a clique, because $y_j$ with $j<i$ is adjacent
+to $x_j,\dots,x_k$. In the end $y_1,\dots,y_k$ form a clique, and we can add the other vertices of $T_2$ as in the construction of $T_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+The $k$-trees $K_{k+1}$ and $K_k\vee\Kbar_3$ have $k+1$ and $k+3$ vertices and the values $t_{k+1}=(k+2)(k+1)/2$ and $t_{k+2}=(k+2)(k+3)/2$. In both cases the value is
+$(k+2)/2$ times the number of vertices. If $n=a(k+1)+b(k+3)$, we take $a$ copies of the first and $b$ copies of the second. Lemma~\ref{lem:glue} gives a $k$-tree $T$
+with $n$ vertices and $s(T)\ge(k+2)n/2$. Let $r$ be the remainder of $n$ modulo $k+1$. By \eqref{eq:path}, which holds by Corollary~\ref{cor:path},
+\begin{equation}\label{eq:gap}
+s(P_n^k)=\frac{(k+2)(n-r)}2+\frac{r(r+1)}2=\frac{(k+2)n}2-\frac{r(k+1-r)}2 .
+\end{equation}
+For $r\ne0$ this is smaller than $(k+2)n/2$. This proves (a).
+
+For (b) let $n\ge k(k+2)$ and $r\ne0$. For coprime integers $x,y\ge1$ every integer from $(x-1)(y-1)$ on is $ax+by$ with integers $a,b\ge0$. If $k$ is even, $k+1$ and $k+3$ are coprime, and
+every integer from $k(k+2)$ on has the form $a(k+1)+b(k+3)$. If $k$ is odd, $(k+1)/2$ and $(k+3)/2$ are coprime, and every even integer from $(k^2-1)/2$ on has this form. So (a) covers these cases. Only the case remains in which $k$ and $n$ are odd. Then $r$ is odd,
+and we have to consider $r\notin\{1,k\}$. The number $n-1$ is even and at least $(k^2-1)/2$, so by (a) there is a $k$-tree with $n-1$ vertices and a value of at least $(k+2)(n-1)/2$. We
+add one vertex and get a $k$-tree $T$ with $n$ vertices and $s(T)\ge(k+2)(n-1)/2+1=(k+2)n/2-k/2$. By \eqref{eq:gap}
+\[
+s(T)-s(P_n^k)\ge\frac{r(k+1-r)-k}2=\frac{(r-1)(k-r)}2>0. \qedhere
+\]
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+For $a\ge1$ let $T(a)$ be the tree with the $a+2$ vertices $c,w,l_1,\dots,l_a$ in which $c$ is adjacent to $l_1,\dots,l_a$ and $w$ is adjacent to $l_1$ only. The graph
+$L_{k,u}$ of Theorem~\ref{thm:lower} is $K_{k-1}\vee T(t_u-1)$: the vertex $c$ and the vertices of $K_{k-1}$ form the $K_k$, and $w$ is the added vertex. For $k=1$ it would be
+the tree $T(t_u-1)$, which has the same value as the star with as many vertices. Puleo and West \cite[Theorem 1.3]{PW} noted that for trees with $n\ge4$ vertices such ties occur only if
+$n-1$ or $n-2$ is a triangular number.
+
+\begin{lemma}\label{lem:tree}
+$s(T(a))\le a+3+\tau(a-1)$ for every $a\ge1$.
+\end{lemma}
+
+Equality holds by the formula of Puleo and West for trees \cite[Theorem 1.2]{PW}. We prove the part that we need.
+
+\begin{proof}
+We use induction on $a$. Let $v=\tau(a-1)$, so $a\le t_{v+1}$. Lister marks $M$. Let $y$ be the number of marked vertices among $l_1,\dots,l_a$. Painter has two answers.
+
+\emph{First answer, if $c$ is marked.} Painter colors $c$, and also $w$ if $w$ is marked. If $w$ was marked, $a$ isolated vertices remain, with value $a$. If not, the edge $l_1w$ and
+$a-1$ isolated vertices remain, with value $a+2$. So the total is at most $a+3+v$ if $c,w\in M$ and $|M|\le v+3$, and also if $c\in M$, $w\notin M$ and $|M|\le v+1$.
+
+\emph{Second answer.} Painter colors all marked vertices among $l_1,\dots,l_a$, and also $w$ if $w$ is marked and $l_1$ is not. Let $\gamma=1$ if $c$ is marked and
+$\gamma=0$ if not, and define $\omega$ in the same way for $w$. By Lemma~\ref{lem:star} a star with $b$ leaves has the value $b+1+\tau(b)$.
+\begin{enumerate}
+\item[\textup{(i)}] If $l_1$ is marked, a star with $a-y$ leaves and the isolated vertex $w$ remain. The total is $(y+\gamma+\omega)+(a-y+1+\tau(a-y))+1=a+2+\gamma+\omega+\tau(a-y)$.
+\item[\textup{(ii)}] If $w$ is marked and $l_1$ is not, a star with $a-y$ leaves remains. The total is $a+2+\gamma+\tau(a-y)$.
+\item[\textup{(iii)}] If neither $l_1$ nor $w$ is marked, $T(a-y)$ remains. If $y\ge1$, the total is at most $a+3+\gamma+\tau(a-y-1)$ by induction.
+\end{enumerate}
+
+If $c$ is not marked, Painter gives the second answer. In case (i) we have $y\ge1$, and the total is at most $a+3+\tau(a-1)$. In case (ii) it is at most
+$a+2+\tau(a)\le a+3+\tau(a-1)$. In case (iii) we have $y\ge1$, and the total is at most $a+3+\tau(a-2)$.
+
+If $c$ and $w$ are marked and $|M|\ge v+4$, Painter gives the second answer. Then $y\ge v+2$, so $a-y\le t_{v+1}-(v+2)=t_v-1$ and $\tau(a-y)\le v-1$. By (i) and (ii) the total is at most
+$a+4+(v-1)=a+3+v$.
+
+If $c$ is marked, $w$ is not, and $|M|\ge v+2$, Painter gives the second answer. Then $y\ge v+1$. In case (i) the total is $a+3+\tau(a-y)\le a+3+v$. In
+case (iii) we have $a-y-1\le t_{v+1}-(v+2)=t_v-1$, so the total is at most $a+4+(v-1)=a+3+v$.
+\end{proof}
+
+\begin{lemma}\label{lem:marked}
+Let $u\ge2$, $T=T(t_u-1)$, and let $M$ be a set of $u+1$ vertices of $T$. Then there is a nonempty independent set $I\subseteq M$ with $s(T-I)\le t_u-1$, or $u\ge3$ and there is
+a nonempty independent set $I\subseteq M$ such that $T-I$ is isomorphic to a subgraph of $T(t_{u-1}-1)$.
+\end{lemma}
+
+\begin{proof}
+If $c,w\in M$, let $I=\{c,w\}$. Then $T-I$ consists of $t_u-1$ isolated vertices.
+
+Otherwise $M$ contains $y\ge u$ of the vertices $l_1,\dots,l_{t_u-1}$. Let $I$ be the set of these. We have $t_u-1-y\le t_{u-1}-1$. If $l_1\in I$, then $T-I$ consists of a star with
+at most $t_{u-1}-1$ leaves and of the isolated vertex $w$. Since $\tau(t_{u-1}-1)=u-2$, its value is at most $(t_{u-1}-1)+1+(u-2)+1=t_u-1$. If $l_1\notin I$, then $T-I$ is
+$T(t_u-1-y)$ with $1\le t_u-1-y\le t_{u-1}-1$. This is possible only for $u\ge3$, and $T-I$ is isomorphic to a subgraph of $T(t_{u-1}-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+The value of $K_k\vee\Kbar_{t_u}$ is $t_{k+u}$ by Lemma~\ref{lem:star}.
+
+\emph{Lower bound for $L_{k,u}$.} The graph contains three disjoint parts: the edge $l_1w$, the graph $K_k\vee\Kbar_{t_{u-1}}$ formed by the $K_k$ and $t_{u-1}$ of the vertices $l_2,\dots,l_{t_u-1}$, and the other
+$(t_u-2)-t_{u-1}=u-2$ of these vertices. So
+\[
+s(L_{k,u})\ge3+t_{k+u-1}+(u-2)=t_{k+u}-(k+u)+(u+1)=t_{k+u}-(k-1).
+\]
+
+\emph{Upper bound for $L_{k,u}$.} We show
+\[
+s\bigl(K_j\vee T(t_u-1)\bigr)\le t_{u+j+1}-j\qquad(j\ge0,\ u\ge2)
+\]
+by induction on $j+u$. The case $j=k-1$ is the claim. For $j=0$ the inequality is Lemma~\ref{lem:tree}, because $\tau(t_u-2)=u-1$ and
+$(t_u-1)+3+(u-1)=t_{u+1}$. Let $j\ge1$ and $T=T(t_u-1)$. Lister marks $M$. Let $m$ be the number of marked vertices of $T$. We
+use $t_{u+j+1}-j=t_{u+1}+t_j+ju$.
+
+\emph{Case 1: some vertex of $K_j$ is marked, and $m\le u$.} Painter colors a marked vertex of $K_j$. By induction the total is at most
+$(j+u)+t_{u+j}-(j-1)=t_{u+j+1}-j$.
+
+\emph{Case 2: no vertex of $K_j$ is marked, or $m\ge u+2$.} By \eqref{eq:rec}, applied to $T$, there is a nonempty independent set $I$ of marked vertices of $T$
+with $m+s(T-I)\le s(T)\le t_{u+1}$. Painter colors it. Let $S=s(T-I)$. By Lemma~\ref{lem:join} the rest of the game is worth at most $S+t_j+j\,\tau(S)$. If no vertex of $K_j$ is marked, then
+$S<t_{u+1}$ and $\tau(S)\le u$, and the total is at most $m+S+t_j+ju\le t_{u+1}+t_j+ju$. If $m\ge u+2$, then $S\le t_{u+1}-(u+2)=t_u-1$ and $\tau(S)\le u-1$, and the total is at most
+$(j+m)+S+t_j+j(u-1)\le t_{u+1}+t_j+ju$.
+
+\emph{Case 3: some vertex of $K_j$ is marked, and $m=u+1$.} Painter colors the set $I$ that Lemma~\ref{lem:marked} gives for the marked vertices of $T$. If $S=s(T-I)\le t_u-1$, then $\tau(S)\le u-1$, and
+by Lemma~\ref{lem:join} the total is at most $(j+u+1)+(t_u-1)+t_j+j(u-1)=t_{u+1}+t_j+ju-1$. Otherwise $u\ge3$, and what remains is isomorphic to a subgraph of $K_j\vee T(t_{u-1}-1)$. By induction the total is
+at most $(j+u+1)+t_{u+j}-j=t_{u+j+1}-j$.
+\end{proof}
+
+\section{Small cases and questions}\label{sec:questions}
+
+Table~\ref{tab:small} comes from a computation of $s(T)$ for all $k$-trees with $2\le k\le6$ and at most $12$ vertices.
+
+\begin{table}[ht]
+\caption{The number of $k$-trees with $n$ vertices up to isomorphism, the smallest and the largest value of $s$ on them, and the values of
+the star-like and of the path-like $k$-tree.}
+\label{tab:small}
+\centering\small
+\begin{tabular}{clrrrrrrrr}
+\toprule
+$k$ & $n$ & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+2 & number of $2$-trees & 2 & 5 & 12 & 39 & 136 & 529 & 2171 & 9368\\
+  & smallest value & 9 & 11 & 12 & 14 & 16 & 17 & 18 & 20\\
+  & star-like & 10 & 11 & 12 & 15 & 16 & 17 & 18 & 21\\
+  & path-like & 9 & 12 & 13 & 15 & 18 & 19 & 21 & 24\\
+  & largest value & 10 & 12 & 13 & 16 & 18 & 20 & 22 & 24\\
+\midrule
+3 & number of $3$-trees & & 2 & 5 & 15 & 58 & 275 & 1505 & 9003\\
+  & smallest value & & 13 & 16 & 17 & 19 & 22 & 23 & 24\\
+  & star-like & & 15 & 16 & 17 & 21 & 22 & 23 & 24\\
+  & path-like & & 13 & 16 & 20 & 21 & 23 & 26 & 30\\
+  & largest value & & 15 & 16 & 20 & 21 & 25 & 26 & 30\\
+\midrule
+4 & number of $4$-trees & & & 2 & 5 & 15 & 64 & 331 & 2150\\
+  & smallest value & & & 18 & 21 & 23 & 25 & 28 & 30\\
+  & star-like & & & 21 & 22 & 23 & 28 & 29 & 30\\
+  & path-like & & & 18 & 21 & 25 & 30 & 31 & 33\\
+  & largest value & & & 21 & 22 & 25 & 30 & 31 & 36\\
+\midrule
+5 & number of $5$-trees & & & & 2 & 5 & 15 & 64 & 342\\
+  & smallest value & & & & 24 & 27 & 30 & 32 & 35\\
+  & star-like & & & & 28 & 29 & 30 & 36 & 37\\
+  & path-like & & & & 24 & 27 & 31 & 36 & 42\\
+  & largest value & & & & 28 & 29 & 31 & 36 & 42\\
+\midrule
+6 & number of $6$-trees & & & & & 2 & 5 & 15 & 64\\
+  & smallest value & & & & & 31 & 34 & 38 & 40\\
+  & star-like & & & & & 36 & 37 & 38 & 45\\
+  & path-like & & & & & 31 & 34 & 38 & 43\\
+  & largest value & & & & & 36 & 37 & 39 & 45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The upper bound.} In the table every value is at most $(k+2)n/2$. For infinitely many $n$ this would be best possible, by Theorem~\ref{thm:upper}(a).
+
+\begin{question}\label{q:upper}
+Is $s(T)\le(k+2)n/2$ for every $k$-tree $T$ with $n$ vertices? Is $s(G)\le(k+2)n/2$ even for every $k$-degenerate graph $G$ with $n$ vertices?
+\end{question}
+
+A graph is $k$-degenerate if each of its nonempty subgraphs has a vertex of degree at most $k$. For $k=1$ the answer is yes \cite[Theorem 1.9]{MPW}. For $k$-degenerate graphs the best bound that we know of is due to Gutowski, Krawczyk, Maziarz,
+West, \Zajac{} and Zhu \cite[Corollary 1.3]{GKMWZZ}. It is $(3k+4)n/4$ for even $k$ and $(3k+3)n/4$ for odd $k$. For $k$-trees with even $k$ part (c) of the same corollary is slightly better, because a $k$-tree has a proper
+coloring with $k+1$ colors in which every cycle has at least three colors. Mahoney, Puleo and West note that disjoint copies of $K_{k+1}$ have the value $(k+2)n/2$, and they describe the
+bound $2n$ for outerplanar graphs as conjectured optimal \cite[Section 1]{MPW}. Since an outerplanar graph with $n\ge2$ vertices is a subgraph of a $2$-tree with $n$ vertices, that bound is contained in the case $k=2$ of the first question. (Planar graphs need not be
+$3$-degenerate, so the bound $5n/2$ that the authors mention for planar graphs is not a special case.) By computation the answer to the second question is yes for
+$k=2$, $3$, $4$ and $n\le10$. By Theorem~\ref{thm:claw} it is yes for claw-free graphs. A $k$-degenerate graph has a proper coloring with the colors $1,\dots,k+1$, and if we permute the
+colors in all possible ways, the average of the sums is $(k+2)n/2$. So $\Sigma(G)\le(k+2)n/2$.
+
+For $k$-trees the question is what is left of the upper bound in Conjecture~\ref{conj:mpw}. If $n$ is a multiple of $k+1$, then $s(P_n^k)=(k+2)n/2$, and the two bounds agree. Conversely, suppose that the
+upper bound in the conjecture is true for all multiples of $k+1$, and let $T$ be a $k$-tree with $n$ vertices. By Lemma~\ref{lem:glue} some $k$-tree with $(k+1)n$ vertices contains $k+1$ disjoint copies of $T$. So
+$(k+1)s(T)\le(k+2)(k+1)n/2$, and $s(T)\le(k+2)n/2$.
+
+For $k=2$ Theorem~\ref{thm:upper} and Table~\ref{tab:small} show that the upper bound in Conjecture~\ref{conj:mpw} is false for $n=5$ and for every $n\ge8$ that is not a multiple of $3$, and that it is true for $n=6$, $7$, $9$ and $12$.
+For odd $k$ and $n\equiv\pm1$ modulo $k+1$ we do not know in general whether the upper bound in Conjecture~\ref{conj:mpw} is true. In Table~\ref{tab:small} these are the cases $k=3$, $n=7,9,11$ and $k=5$, $n=11$,
+and there it is. For $k\ge4$ Theorem~\ref{thm:upper} also leaves out some other $n<k(k+2)$ that are not multiples of $k+1$. In Table~\ref{tab:small} the upper bound is false for some of
+them ($k=4$, $n=8$) and true for others ($k=4$, $n=9$).
+
+\emph{The lower bound.} In the table the lower bound for $k=2$ and $k=3$ fails only if $n-k$ is a triangular number, and then the smallest value is the one in Theorem~\ref{thm:lower}. For $k=4$, $5$ and $6$ it fails also if $n-k-1\ge3$ is a triangular
+number. For large $k$ it fails for many more $n$, because the two sides of the conjecture contradict each other: by \eqref{eq:star} and \eqref{eq:path} we have
+\[
+s(K_k\vee\Kbar_r)-s(P_{k+r}^k)=k\,(\tau(r)-1)-\frac{(r-1)(r-2)}2\qquad(1\le r\le k+2),
+\]
+and for every $r\ge3$ this is positive if $k>(r-1)(r-2)/2$.
+
+\begin{question}
+Which $k$-trees with $n$ vertices have the smallest value? For $k=2$, is the star-like one among them whenever $n-2$ is not a triangular number?
+\end{question}
+
+\section{Computations}
+
+The proofs of Theorems~\ref{thm:small} to~\ref{thm:claw} do not use a computer. The Python programs and the data are ancillary files, and all programs, also those in C, are in the repository
+\url{https://github.com/dylanireland/slow-coloring-k-trees}. The programs \file{verify.py} and \file{second\_check.py} need no other packages and run for
+less than a minute.
+\begin{itemize}
+\item \file{verify.py} knows only the rules of the game. It computes $s(G)$ from \eqref{eq:rec} for all sets of uncolored vertices. With this it checks Theorem~\ref{thm:small} for $k\le6$, examples for Theorems~\ref{thm:upper}
+and~\ref{thm:lower} with up to $12$ vertices, Theorem~\ref{thm:claw} for all claw-free graphs with at most $6$ vertices, and the columns $n\le9$ of Table~\ref{tab:small}. It reads the $k$-trees from \file{ktrees.json} and
+checks that the list is complete.
+\item \file{second\_check.py} shares no code with it. It computes the values by a search from the full graph downwards, computes $s(L_{k,u})$ for $k\le5$ and $u\le6$ by counting vertices that play the same part, and lets
+Painter play the strategies in the proofs of Theorems~\ref{thm:lower} and~\ref{thm:claw} against many or all moves of Lister.
+\item The folder \file{search} of the repository has the C programs behind Table~\ref{tab:small} and the test of Question~\ref{q:upper}, with their output. They got the $k$-trees with $n+1$ vertices from those with $n$ vertices by adding a vertex in all possible ways,
+and isomorphic copies were removed with nauty \cite{McKP}. For each of the $30$ lists the sum of $n!/|\mathrm{Aut}(T)|$ is the number $\binom nk\bigl(k(n-k)+1\bigr)^{n-k-2}$ of labeled $k$-trees that Beineke and Pippert \cite{BP}
+found, so no $k$-tree is missing. Every $k$-degenerate graph with $n\ge k$ vertices is a subgraph of one with $kn-t_k$ edges and $n$ vertices. For Question~\ref{q:upper} the program took these from nauty's lists of all graphs. The same program confirmed Theorem~\ref{thm:claw} for the $7885$ claw-free
+graphs with at most $9$ vertices and for the $26389$ connected ones with $10$ vertices. All this takes about three minutes on two cores of a desktop computer.
+\end{itemize}
+
+\subsection*{Acknowledgments}
+The examples, the proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+
+\bibitem{AFTD}
+AFTD (Auto-Formalizing Theoretical Domains), formal proof of the chromatic sum of $H\cart K_n$ in Lean, December 22, 2026.
+\href{https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/ChromaticSumBoxProdCompleteGraph.lean}{github.com/rainwangphy/aftd-platform}.
+
+\bibitem{BP}
+L. W. Beineke and R. E. Pippert, The number of labeled $k$-dimensional trees, \emph{J. Combin. Theory} \textbf{6} (1969), 200-205.
+\href{https://doi.org/10.1016/S0021-9800(69)80120-1}{doi:10.1016/S0021-9800(69)80120-1}.
+
+\bibitem{Graves}
+J. Graves, \emph{The slow-coloring game on path power graphs}, master's thesis, Auburn University, 2022.
+\url{https://etd.auburn.edu/handle/10415/8443}.
+
+\bibitem{GKMWZZ}
+G. Gutowski, T. Krawczyk, K. Maziarz, D. B. West, M. \Zajac{}, and X. Zhu, The slow-coloring game on sparse graphs: $k$-degenerate, planar, and outerplanar,
+\emph{J. Comb.} \textbf{12} (2021), 283-302. \href{https://arxiv.org/abs/1801.06754}{arXiv:1801.06754}. We use the numbers of version 4 on arXiv.
+
+\bibitem{Kubicka}
+E. M. Kubicka, \emph{The chromatic sum and efficient tree algorithms}, Ph.D. thesis, Western Michigan University, 1989.
+
+\bibitem{MPW}
+T. Mahoney, G. J. Puleo, and D. B. West, Online sum-paintability: the slow-coloring game, \emph{Discrete Math.} \textbf{341} (2018), 1084-1093.
+\href{https://arxiv.org/abs/1507.06513}{arXiv:1507.06513}. We use the numbers of version 2 on arXiv. In the authors' version of January 31, 2018
+(\url{https://dwest.web.illinois.edu/pubs/slowcol.pdf}) Theorems 1.6, 1.9, 1.10 and Conjecture 1.11 have the numbers 1.8, 1.11, 1.12 and 1.13, and the other numbers that we cite are the same.
+
+\bibitem{MR}
+T. Mahoney and J. Rose IV, Slow coloring of Ferrers rook graphs, preprint, 2026.
+\href{https://arxiv.org/abs/2612.32287}{arXiv:2612.32287}. We use the numbers of version 1.
+
+\bibitem{McKP}
+B. D. McKay and A. Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} \textbf{60} (2014), 94-112.
+\href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+
+\bibitem{PW}
+G. J. Puleo and D. B. West, Online sum-paintability: slow-coloring of trees, \emph{Discrete Appl. Math.} \textbf{262} (2019), 158-168.
+\href{https://arxiv.org/abs/1612.04702}{arXiv:1612.04702}. We use the numbers of version 3 on arXiv.
+
+\end{thebibliography}
+
+\end{document}

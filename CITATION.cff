@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite this repository."
+title: "Slow coloring of k-trees and of claw-free graphs"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/dylanireland/slow-coloring-k-trees"
+license: MIT
+abstract: >-
+  Mahoney, Puleo and West conjectured which k-trees with n vertices have the smallest and the largest value in
+  the slow-coloring game. This repository has a paper that shows that both bounds are false for every k from 2
+  on, and that the value of a claw-free graph is its chromatic sum, which proves three conjectures of Mahoney and
+  Rose on rook graphs. It also has the programs that check the small cases from the rules of the game. Not peer
+  reviewed. The programs are under the MIT License. The paper, the text, the picture and the data are under the
+  Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - slow-coloring game
+  - sum-color cost
+  - k-tree
+  - claw-free graph
+  - chromatic sum

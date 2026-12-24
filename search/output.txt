@@ -1,0 +1,94 @@
+1. All k-trees with n vertices up to isomorphism
+k = 2, n = 5: 2 graphs read, 2 used, smallest value 9, largest value 10
+   labeled k-trees: 70, complete
+k = 2, n = 6: 5 graphs read, 5 used, smallest value 11, largest value 12
+   labeled k-trees: 1215, complete
+k = 2, n = 7: 12 graphs read, 12 used, smallest value 12, largest value 13
+   labeled k-trees: 27951, complete
+k = 2, n = 8: 39 graphs read, 39 used, smallest value 14, largest value 16
+   labeled k-trees: 799708, complete
+k = 2, n = 9: 136 graphs read, 136 used, smallest value 16, largest value 18
+   labeled k-trees: 27337500, complete
+k = 2, n = 10: 529 graphs read, 529 used, smallest value 17, largest value 20
+   labeled k-trees: 1086190605, complete
+k = 2, n = 11: 2171 graphs read, 2171 used, smallest value 18, largest value 22
+   labeled k-trees: 49162945645, complete
+k = 2, n = 12: 9368 graphs read, 9368 used, smallest value 20, largest value 24
+   labeled k-trees: 2496308717826, complete
+k = 3, n = 6: 2 graphs read, 2 used, smallest value 13, largest value 15
+   labeled k-trees: 200, complete
+k = 3, n = 7: 5 graphs read, 5 used, smallest value 16, largest value 16
+   labeled k-trees: 5915, complete
+k = 3, n = 8: 15 graphs read, 15 used, smallest value 17, largest value 20
+   labeled k-trees: 229376, complete
+k = 3, n = 9: 58 graphs read, 58 used, smallest value 19, largest value 21
+   labeled k-trees: 10946964, complete
+k = 3, n = 10: 275 graphs read, 275 used, smallest value 22, largest value 25
+   labeled k-trees: 618435840, complete
+k = 3, n = 11: 1505 graphs read, 1505 used, smallest value 23, largest value 26
+   labeled k-trees: 40283203125, complete
+k = 3, n = 12: 9003 graphs read, 9003 used, smallest value 24, largest value 30
+   labeled k-trees: 2968444272640, complete
+k = 4, n = 7: 2 graphs read, 2 used, smallest value 18, largest value 21
+   labeled k-trees: 455, complete
+k = 4, n = 8: 5 graphs read, 5 used, smallest value 21, largest value 22
+   labeled k-trees: 20230, complete
+k = 4, n = 9: 15 graphs read, 15 used, smallest value 23, largest value 25
+   labeled k-trees: 1166886, complete
+k = 4, n = 10: 64 graphs read, 64 used, smallest value 25, largest value 30
+   labeled k-trees: 82031250, complete
+k = 4, n = 11: 331 graphs read, 331 used, smallest value 28, largest value 31
+   labeled k-trees: 6768679170, complete
+k = 4, n = 12: 2150 graphs read, 2150 used, smallest value 30, largest value 36
+   labeled k-trees: 639276644655, complete
+k = 5, n = 8: 2 graphs read, 2 used, smallest value 24, largest value 28
+   labeled k-trees: 896, complete
+k = 5, n = 9: 5 graphs read, 5 used, smallest value 27, largest value 29
+   labeled k-trees: 55566, complete
+k = 5, n = 10: 15 graphs read, 15 used, smallest value 30, largest value 31
+   labeled k-trees: 4429152, complete
+k = 5, n = 11: 64 graphs read, 64 used, smallest value 32, largest value 36
+   labeled k-trees: 426666702, complete
+k = 5, n = 12: 342 graphs read, 342 used, smallest value 35, largest value 42
+   labeled k-trees: 47889211392, complete
+k = 6, n = 9: 2 graphs read, 2 used, smallest value 31, largest value 36
+   labeled k-trees: 1596, complete
+k = 6, n = 10: 5 graphs read, 5 used, smallest value 34, largest value 37
+   labeled k-trees: 131250, complete
+k = 6, n = 11: 15 graphs read, 15 used, smallest value 38, largest value 39
+   labeled k-trees: 13763442, complete
+k = 6, n = 12: 64 graphs read, 64 used, smallest value 40, largest value 45
+   labeled k-trees: 1731724764, complete
+2. All k-degenerate graphs with n vertices and the largest possible number of edges, kn-k(k+1)/2
+k = 2, n = 5: 4 graphs read, 3 used, smallest value 9, largest value 10
+k = 2, n = 6: 21 graphs read, 11 used, smallest value 11, largest value 12
+k = 2, n = 7: 148 graphs read, 61 used, smallest value 12, largest value 13
+k = 2, n = 8: 1557 graphs read, 499 used, smallest value 14, largest value 16
+k = 2, n = 9: 21933 graphs read, 5500 used, smallest value 15, largest value 18
+k = 2, first half:  n = 10: 153471 graphs read, 31146 used, smallest value 16, largest value 20
+k = 2, second half: n = 10: 241695 graphs read, 44489 used, smallest value 17, largest value 20
+k = 3, n = 5: 1 graphs read, 1 used, smallest value 11, largest value 11
+k = 3, n = 6: 5 graphs read, 3 used, smallest value 13, largest value 15
+k = 3, n = 7: 41 graphs read, 18 used, smallest value 15, largest value 16
+k = 3, n = 8: 663 graphs read, 235 used, smallest value 16, largest value 20
+k = 3, n = 9: 21933 graphs read, 5919 used, smallest value 18, largest value 21
+k = 3, first half:  n = 10: 652611 graphs read, 128351 used, smallest value 20, largest value 25
+k = 3, second half: n = 10: 598778 graphs read, 110372 used, smallest value 20, largest value 25
+k = 4, n = 6: 1 graphs read, 1 used, smallest value 16, largest value 16
+k = 4, n = 7: 5 graphs read, 3 used, smallest value 18, largest value 21
+k = 4, n = 8: 56 graphs read, 22 used, smallest value 20, largest value 22
+k = 4, n = 9: 1637 graphs read, 488 used, smallest value 21, largest value 25
+k = 4, first half:  n = 10: 65654 graphs read, 13168 used, smallest value 23, largest value 30
+k = 4, second half: n = 10: 70779 graphs read, 14208 used, smallest value 23, largest value 30
+3. All graphs with at most 9 vertices, and the connected ones with 10 (in two parts)
+n = 1: 1 graphs read, 1 claw-free, value different from the chromatic sum: 0
+n = 2: 2 graphs read, 2 claw-free, value different from the chromatic sum: 0
+n = 3: 4 graphs read, 4 claw-free, value different from the chromatic sum: 0
+n = 4: 11 graphs read, 10 claw-free, value different from the chromatic sum: 0
+n = 5: 34 graphs read, 26 claw-free, value different from the chromatic sum: 0
+n = 6: 156 graphs read, 85 claw-free, value different from the chromatic sum: 0
+n = 7: 1044 graphs read, 302 claw-free, value different from the chromatic sum: 0
+n = 8: 12346 graphs read, 1285 claw-free, value different from the chromatic sum: 0
+n = 9: 274668 graphs read, 6170 claw-free, value different from the chromatic sum: 0
+n = 10: 10215491 graphs read, 11155 claw-free, value different from the chromatic sum: 0
+n = 10: 1501080 graphs read, 15234 claw-free, value different from the chromatic sum: 0
