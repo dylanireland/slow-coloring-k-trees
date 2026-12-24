@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07336](https://hexagonmath.org/2612.07336).
 
 The paper is [paper.tex](paper.tex) in this repository. It shows that a conjecture of T. Mahoney, G. J. Puleo and
 D. B. West about a coloring game is false, and it proves three newer conjectures of T. Mahoney and J. Rose IV
