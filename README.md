@@ -62,7 +62,7 @@ small cases, not the proofs for all k.
     python3 second_check.py
 
 This checks the main points again with other methods and without code from verify.py. It also plays Painter's
-strategies from the proofs. Both programs run on GitHub after every change.
+strategies from the proofs.
 
 | File | What it is |
 | --- | --- |
