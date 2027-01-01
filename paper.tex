@@ -168,7 +168,8 @@ no better strategy than this one. For graphs without three pairwise nonadjacent 
 with three leaves, where $s=6$ and the chromatic sum is $5$. So a graph $G$ is claw-free if and only if $s(H)=\Sigma(H)$ for every induced subgraph $H$ of $G$.
 
 Mahoney and Rose \cite{MR} recently proved $s(G)=\Sigma(G)$ for Ferrers rook graphs with at most three rows and conjectured it for all of them. These graphs are defined in Section~\ref{sec:claw}. They are claw-free, so Theorem~\ref{thm:claw} proves
-Conjectures 3.10, 3.11 and 3.12 of \cite{MR} (Corollary~\ref{cor:rook}).
+Conjectures 3.10, 3.11 and 3.12 of \cite{MR} (Corollary~\ref{cor:rook}). The first version of this paper appeared on December 24, 2026. Other proofs of Theorem~\ref{thm:claw} and of the three conjectures, with
+formalizations in Lean, were published by Huang \cite{Huang} later on the same day and by Eucaristo \cite{Eucaristo} on December 26.
 
 Sections~\ref{sec:lemmas} to~\ref{sec:lower} contain the proofs. Section~\ref{sec:questions} has a table of small cases and says what is left of the conjecture.
 
@@ -496,6 +497,10 @@ $3$-degenerate, so the bound $5n/2$ that the authors mention for planar graphs i
 $k=2$, $3$, $4$ and $n\le10$. By Theorem~\ref{thm:claw} it is yes for claw-free graphs. A $k$-degenerate graph has a proper coloring with the colors $1,\dots,k+1$, and if we permute the
 colors in all possible ways, the average of the sums is $(k+2)n/2$. So $\Sigma(G)\le(k+2)n/2$.
 
+After the first version of this paper the second question was answered in the negative. For every $k\ge2$ a note of the project AFTD \cite{AFTDdeg} has a $k$-degenerate graph $G$ with $n=3(k+1)(k+2)$ vertices and
+$s(G)\ge(k+2)n/2+1$. These graphs do not decide the first question. Agarwal \cite{Agarwal} proved the bound in the first question for $n=k+1+2a$ if $a\ge3$ and $k+1\ge t_a$, and for $n=k+2+2a$ if
+$k\ge\max\{5,a(a-1)\}$.
+
 For $k$-trees the question is what is left of the upper bound in Conjecture~\ref{conj:mpw}. If $n$ is a multiple of $k+1$, then $s(P_n^k)=(k+2)n/2$, and the two bounds agree. Conversely, suppose that the
 upper bound in the conjecture is true for all multiples of $k+1$, and let $T$ be a $k$-tree with $n$ vertices. By Lemma~\ref{lem:glue} some $k$-tree with $(k+1)n$ vertices contains $k+1$ disjoint copies of $T$. So
 $(k+1)s(T)\le(k+2)(k+1)n/2$, and $s(T)\le(k+2)n/2$.
@@ -515,6 +520,9 @@ and for every $r\ge3$ this is positive if $k>(r-1)(r-2)/2$.
 \begin{question}
 Which $k$-trees with $n$ vertices have the smallest value? For $k=2$, is the star-like one among them whenever $n-2$ is not a triangular number?
 \end{question}
+
+After the first version of this paper Zuo and Luo \cite{ZL} answered the question for $k=2$ in the affirmative. Agarwal \cite{Agarwal} then determined the smallest value for $k=2$ and all $n$. If $n-2\ge3$ is a
+triangular number, it is the value in Theorem~\ref{thm:lower}. For $n-k\ge6$ Agarwal also showed that the smallest value is $t_{k+1}+t_{n-k-1}$ if and only if $k+1\ge t_{n-k-2}$.
 
 \section{Computations}
 
@@ -536,15 +544,29 @@ graphs with at most $9$ vertices and for the $26389$ connected ones with $10$ ve
 \subsection*{Acknowledgments}
 The examples, the proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{AFTD}
 AFTD (Auto-Formalizing Theoretical Domains), formal proof of the chromatic sum of $H\cart K_n$ in Lean, December 22, 2026.
 \href{https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/ChromaticSumBoxProdCompleteGraph.lean}{github.com/rainwangphy/aftd-platform}.
 
+\bibitem{AFTDdeg}
+AFTD, Slow coloring of $k$-degenerate graphs can cost more than $(k+2)n/2$ for every $k\ge2$, note with a formal proof in Lean, December 27, 2026.
+\href{https://github.com/rainwangphy/aftd-platform/blob/f1ba6b8db11e3df85d11c00d21c61e5ce2910eb3/web/blog/2026-12-27-op-4562-3.json}{github.com/rainwangphy/aftd-platform}.
+
+\bibitem{Agarwal}
+M. Agarwal, three preprints with formal proofs in Lean, December 29, 2026: the smallest value for $2$-trees,
+\href{https://github.com/lostden/slow-coloring-two-trees}{github.com/lostden/slow-coloring-two-trees}; the smallest value for $k$-trees with large $k$,
+\href{https://github.com/lostden/slow-coloring-clique-threshold}{github.com/lostden/slow-coloring-clique-threshold}; upper bounds,
+\href{https://github.com/lostden/slow-coloring-triples}{github.com/lostden/slow-coloring-triples}.
+
 \bibitem{BP}
 L. W. Beineke and R. E. Pippert, The number of labeled $k$-dimensional trees, \emph{J. Combin. Theory} \textbf{6} (1969), 200-205.
 \href{https://doi.org/10.1016/S0021-9800(69)80120-1}{doi:10.1016/S0021-9800(69)80120-1}.
+
+\bibitem{Eucaristo}
+M. Eucaristo, Slow coloring costs exactly the chromatic sum on claw-free graphs, December 26, 2026.
+\href{https://github.com/Matthew-Eucaristo/math-problems/tree/0627fd2ff4301dc5fbbf992373571ac8df69c297/problems/slow-claw-free}{github.com/Matthew-Eucaristo/math-problems}.
 
 \bibitem{Graves}
 J. Graves, \emph{The slow-coloring game on path power graphs}, master's thesis, Auburn University, 2022.
@@ -553,6 +575,10 @@ J. Graves, \emph{The slow-coloring game on path power graphs}, master's thesis, 
 \bibitem{GKMWZZ}
 G. Gutowski, T. Krawczyk, K. Maziarz, D. B. West, M. \Zajac{}, and X. Zhu, The slow-coloring game on sparse graphs: $k$-degenerate, planar, and outerplanar,
 \emph{J. Comb.} \textbf{12} (2021), 283-302. \href{https://arxiv.org/abs/1801.06754}{arXiv:1801.06754}. We use the numbers of version 4 on arXiv.
+
+\bibitem{Huang}
+Y. Huang (GitHub user alvinhhh), When slow coloring costs exactly the chromatic sum, December 24, 2026.
+\href{https://github.com/alvinhhh/solved-conjectures/tree/732d94d8941a02b84e6a1a56cbaf1ab8775e4512/results/slow-coloring}{github.com/alvinhhh/solved-conjectures}.
 
 \bibitem{Kubicka}
 E. M. Kubicka, \emph{The chromatic sum and efficient tree algorithms}, Ph.D. thesis, Western Michigan University, 1989.
@@ -573,6 +599,10 @@ B. D. McKay and A. Piperno, Practical graph isomorphism, II, \emph{J. Symbolic C
 \bibitem{PW}
 G. J. Puleo and D. B. West, Online sum-paintability: slow-coloring of trees, \emph{Discrete Appl. Math.} \textbf{262} (2019), 158-168.
 \href{https://arxiv.org/abs/1612.04702}{arXiv:1612.04702}. We use the numbers of version 3 on arXiv.
+
+\bibitem{ZL}
+B. Zuo and X. Luo, Minimum slow-coloring cost of $2$-trees at nontriangular offsets, preprint with a formal proof in Lean, December 27, 2026.
+\href{https://github.com/AlexZander-666/slow-coloring-2-trees}{github.com/AlexZander-666/slow-coloring-2-trees}.
 
 \end{thebibliography}
 

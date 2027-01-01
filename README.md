@@ -77,7 +77,11 @@ that folder runs them in about three minutes and prints what is in [output.txt](
 ## What stays open
 
 - Is the value of a k-tree with n dots always at most (k + 2)n/2? This is what is left of the upper half.
-- Which k-trees have the lowest value?
+- Which k-trees have the lowest value? For k = 2 the lowest value is now known: B. Zuo and X. Luo [5] found it when
+  n - 2 is not a triangular number (1, 3, 6, 10, ...), and M. Agarwal [6] for all n.
+
+The paper also asked whether the bound (k + 2)n/2 holds for all k-degenerate graphs. The project AFTD [7] has shown
+that it does not, for every k from 2 on.
 
 ## Credits
 
@@ -86,6 +90,10 @@ path-like graphs was proved by J. Graves [3], and the proof for claw-free graphs
 Graves. Mahoney and Rose [2] proved their conjectures for boards with at most three rows. They also noted the chromatic
 sum of the full board, and the project AFTD [4] has a formal proof of the chromatic sum in Conjecture 3.11. The
 paper has the full list of references.
+
+This repository went public on December 24, 2026. Other proofs of the theorem on claw-free graphs and of the three
+conjectures, with formalizations in Lean, were published by Y. Huang [8] later on the same day and by M. Eucaristo [9]
+on December 26.
 
 The examples, the proofs, the programs and the text were made with generative AI tools under the author's
 direction. The author takes full responsibility for the contents.
@@ -98,6 +106,17 @@ direction. The author takes full responsibility for the contents.
 3. J. Graves, [The slow-coloring game on path power graphs](https://etd.auburn.edu/handle/10415/8443), master's
    thesis, Auburn University, 2022.
 4. [AFTD](https://github.com/rainwangphy/aftd-platform), Auto-Formalizing Theoretical Domains, 2026.
+5. B. Zuo and X. Luo, [Minimum slow-coloring cost of 2-trees at nontriangular
+   offsets](https://github.com/AlexZander-666/slow-coloring-2-trees), December 27, 2026.
+6. M. Agarwal, [The minimum slow-coloring score of a 2-tree](https://github.com/lostden/slow-coloring-two-trees),
+   December 29, 2026.
+7. AFTD, [Slow coloring of k-degenerate graphs can cost more than (k+2)n/2 for every k >=
+   2](https://github.com/rainwangphy/aftd-platform/blob/f1ba6b8db11e3df85d11c00d21c61e5ce2910eb3/web/blog/2026-12-27-op-4562-3.json),
+   December 27, 2026.
+8. Y. Huang (GitHub user alvinhhh), [When slow coloring costs exactly the chromatic
+   sum](https://github.com/alvinhhh/solved-conjectures/tree/main/results/slow-coloring), December 24, 2026.
+9. M. Eucaristo, [Slow coloring costs exactly the chromatic sum on claw-free
+   graphs](https://github.com/Matthew-Eucaristo/math-problems/tree/HEAD/problems/slow-claw-free), December 26, 2026.
 
 ## License and citation
 
